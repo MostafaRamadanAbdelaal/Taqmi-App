@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2e9">
+<meta name="description" content="طقمي — اختار طقم متناسق الألوان من هدومك عندك على الجهاز، من غير داتابيز أونلاين">
+<title>TAQMI | اختارلي طقم</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true"><span class="blob blob-clay"></span><span class="blob blob-sage"></span><span class="blob blob-sand"></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 120 120" class="brand-logo"><defs><linearGradient id="gClayBrand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cb7a44"/><stop offset="1" stop-color="#b4552d"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="#262019"/><text x="60" y="66" text-anchor="middle" font-size="23" font-weight="900" letter-spacing="5" fill="#f7f2e9" font-family="system-ui,sans-serif">TAQMI</text><rect x="38" y="76" width="44" height="5" rx="2.5" fill="url(#gClayBrand)"/><text x="60" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="#cb7a44" font-family="'Noto Kufi Arabic','Noto Sans Arabic',sans-serif">طقمي</text><circle cx="96" cy="28" r="5" fill="#b4552d"/><path d="M92 20 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 Z" fill="#c0964f" transform="translate(-4 -4) scale(.8)"/></svg></span>
+    <div>
+      <h1>TAQMI</h1>
+      <p>اختارلي طقم متناسق من دولابي</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="icon-toggle lang-toggle-btn" id="langToggle" aria-label="Switch language / تغيير اللغة">EN</button>
+    <button type="button" class="icon-toggle theme-toggle-btn" id="themeToggle" aria-label="الوضع الليلي / Dark mode">🌙</button>
+  </div>
+  <nav class="topnav" aria-label="الصفحات الرئيسية">
+    <button type="button" class="nav-btn active" data-page="home">الرئيسية</button>
+    <button type="button" class="nav-btn" data-page="wardrobe">دولابي</button>
+    <button type="button" class="nav-btn" data-page="history">الإعدادات والسجل</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== الصفحة الرئيسية: اختيار الطقم العشوائي ===== -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <h2 class="hero-title">هتلبس إيه <span class="grad-text">النهارده؟</span></h2>
+      <p class="hero-sub">بنركّبلك طقم متناسق الألوان من القطع المتاحة عندك — من الكوتشي لحد الجاكيت — من غير ما نكرر اللي لبسته قريب.</p>
+      <button type="button" id="pickBtn" class="btn-primary big hero-cta">🎲 اختارلي طقم</button>
+    </div>
+    <div id="pinnedBanner" class="pinned-banner" hidden>
+      <span id="pinnedBannerText"></span>
+      <button type="button" id="unpinBtn" class="btn-ghost small">إلغاء التثبيت</button>
+    </div>
+    <div class="stats-row" id="statsRow" aria-live="polite"></div>
+
+    <div class="card controls-card">
+      <h2>عايز تلبس إيه النهارده؟</h2>
+
+      <div class="field">
+        <span class="field-label" id="outerLabel">القطعة الخارجية (جاكيت / بالطو / هودي)</span>
+        <div class="segmented" role="group" aria-labelledby="outerLabel" id="outerModeGroup">
+          <button type="button" data-value="auto" class="seg active">تلقائي</button>
+          <button type="button" data-value="required">لازم جاكيت / بالطو</button>
+          <button type="button" data-value="none">من غير جاكيت</button>
+        </div>
+        <p class="hint">لو اخترت جاكيت أو بالطو، الأبلكيشن هيطلعلك معاه التيشرت أو القميص اللي هيتلبس تحته.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label">تكرار الأطقم</span>
+        <div class="segmented repeat-mode-group" id="repeatModeGroup" role="group" aria-label="تكرار الأطقم">
+          <button type="button" data-value="cooldown" class="active">منع التكرار (حسب الأيام)</button>
+          <button type="button" data-value="allow">تكرار عادي</button>
+        </div>
+        <p class="hint">«تكرار عادي» بيلغي منع التكرار وانتظار القطع الأساسية — أي طقم يقدر يتكرر فورًا.</p>
+      </div>
+
+      <div class="grid-2" id="homeFiltersGrid1">
+        <label class="field" id="cooldownFieldHome">
+          <span class="field-label">ما تكررش الطقم ده قبل</span>
+          <span class="number-wrap">
+            <input type="number" id="cooldownDays" min="0" max="60" step="1" value="7" inputmode="numeric">
+            <span>يوم</span>
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-label">المناسبة (اختياري)</span>
+          <select id="occasionFilter">
+            <option value="all">كل المناسبات</option>
+            <option value="casual">كاجوال</option>
+            <option value="formal">رسمي / كلاسيك</option><option value="semiformal">سيمي فورمال</option>
+            <option value="sport">رياضي</option>
+            <option value="night">خروج بالليل</option>
+            <option value="work">شغل / جامعة</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label">موسم الجو (اختياري)</span>
+          <select id="seasonFilter">
+            <option value="all">كل المواسم</option>
+            <option value="summer">صيفي</option>
+            <option value="winter">شتوي</option>
+            <option value="between">خريفي/ربيعي</option>
+          </select>
+        </label>
+        <div class="field">
+          <span class="field-label">حالة دولابك</span>
+          <p class="hint" id="availabilityHint">—</p>
+        </div>
+      </div>
+
+      <p class="hint center" id="pickMessage" role="status" aria-live="polite"></p>
+      <details class="algo-details">
+        <summary>🧪 إزاي الأبلكيشن بيختار؟ (الخوارزمية)</summary>
+        <ul>
+          <li><b>الألوان (الأعلى وزنًا):</b> بنحسب علاقة كل لونين على عجلة الألوان (Analogous / Triadic / Complementary) مع قائمة تركيبات أزياء مثبتة، والألوان المحايدة بتنفع مع أي حاجة.</li>
+          <li><b>توزيع 60-30-10:</b> لون مهيمن، لون داعم، وأكسنت صغير (غالبًا الكوتشي).</li>
+          <li><b>الستايل والرسمية:</b> توازن القصة فوق وتحت، وعدم خلط رياضي مع رسمي في طقم واحد.</li>
+          <li><b>التنوع والذوق:</b> القطع اللي مش اتلبست من زمان ليها أولوية، وتركيبات الألوان اللي بتلبسها وبتأكدها بتتقوى في الاختيارات الجاية.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div id="missingBox" class="card warn-card" hidden>
+      <h3>لسه ناقصك حاجات في الدولاب</h3>
+      <ul id="missingList"></ul>
+      <button type="button" class="btn-secondary" data-goto="wardrobe">روح أضيف هدوم</button>
+    </div>
+
+    <div id="outfitResult" hidden>
+      <div class="result-head">
+        <h2>طقمك النهارده</h2>
+        <span class="score-badge" id="harmonyScore" title="درجة تناسق الألوان والستايل"></span>
+      </div>
+      <p class="hint" id="harmonyReason"></p>
+      <div id="harmonyBreakdown" class="bd-row" aria-label="تفاصيل درجة الطقم"></div>
+      <div id="outfitStack" class="outfit-stack"></div>
+
+      <div class="result-actions">
+        <button type="button" id="wearBtn" class="btn-primary">✓ هلبس الطقم ده النهارده</button>
+        <button type="button" id="rerollBtn" class="btn-secondary">🎲 طقم تاني</button>
+      </div>
+      <p class="hint center">لو قطعة من دول مش متاحة (بتتغسل)، دوس «مش متاحة النهارده» تحت صورتها وهتتقفل في الاختيارات الجاية.</p>
+    </div>
+
+    <div id="emptyResult" class="card empty-card">
+      <div class="empty-icon" aria-hidden="true">👕👖</div>
+      <h3>دوس «اختارلي طقم» وسيب الباقي علينا</h3>
+      <p>بنختار من القطع المتاحة عندك بس، بألوان متناسقة، ومن غير ما نكرر طقم لبسته قريب.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn-secondary" id="seedBtnHome">🧪 جرّب ببيانات تجريبية</button>
+        <button type="button" class="btn-ghost" data-goto="wardrobe">أضيف هدومي الأول</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== صفحة الدولاب ===== -->
+  <section id="page-wardrobe" class="page">
+    <div class="section-head">
+      <div>
+        <h2>دولابي</h2>
+        <p class="hint" id="wardrobeCount">—</p>
+      </div>
+      <button type="button" id="toggleFormBtn" class="btn-primary">+ أضيف قطعة</button>
+    </div>
+
+    <form id="itemForm" class="card form-card" hidden>
+      <h3 id="formTitle">أضيف قطعة جديدة</h3>
+      <input type="hidden" id="itemId">
+
+      <div class="photo-drop" id="photoDrop">
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <label for="photoInput" class="photo-label" id="photoLabel">
+          <span class="photo-icon" aria-hidden="true">📷</span>
+          <span>دوس هنا وارفع صورة القطعة</span>
+          <small>من الكاميرا أو الاستوديو — الصورة بتتصغر وبتتخزن على جهازك بس</small>
+        </label>
+        <img id="photoPreview" alt="معاينة صورة القطعة" hidden>
+        <button type="button" id="removePhotoBtn" class="btn-ghost small" hidden>شيل الصورة</button>
+      </div>
+      <p class="hint center" id="autoColorHint" role="status" aria-live="polite"></p>
+      <div id="detectedBox" class="detected-box">
+        <span class="field-label">ألوان القطعة</span>
+        <div class="color-chips" id="detectedChips"></div>
+        <button type="button" class="btn-ghost small" id="addDetectedBtn">+ أضيف لون آخر</button>
+        <div class="color-chips" id="addColorPalette" hidden></div>
+        <p class="hint">الأول هو اللون الأساسي والتاني ثانوي — دوس × على أي لون عشان تشيله، ودوس «+ أضيف لون آخر» واختار من الباليتة اللي هتظهر لك.</p>
+      </div>
+
+      <label class="field">
+        <span class="field-label">اسم القطعة</span>
+        <input type="text" id="itemName" placeholder="مثال: تيشيرت أبيض أوفر سايز، جاكيت جينز أزرق…" autocomplete="off">
+      </label>
+
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label">نوع القطعة *</span>
+          <select id="itemGroup" required>
+            <option value="">— اختار الطبقة —</option>
+            <option value="innerTop">تيشرت / حاجة هتتلبس تحت</option>
+            <option value="outerTop">جاكيت / بالطو / هودي (خارجي)</option>
+            <option value="bottom">بنطلون / شورت</option>
+            <option value="shoes">كوتشي / جزمة</option>
+            <option value="accessory">إكسسوار</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">التصنيف بالظبط *</span>
+          <select id="itemType" required>
+            <option value="">اختار الطبقة الأول</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field" id="fitField">
+          <span class="field-label">الستايل / القصة</span>
+          <select id="itemFit">
+            <option value="">مش محدد</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">الخامة</span>
+          <select id="itemMaterial">
+            <option value="">مش محددة</option>
+            <option value="denim">جينز</option>
+            <option value="leather">جلد</option>
+            <option value="cotton">قطن</option>
+            <option value="wool">صوف / تقيل شتوي</option>
+            <option value="fabric">قماش رسمي</option>
+            <option value="sport">خامة رياضية</option>
+            <option value="other">حاجة تانية</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label">النقشة</span>
+          <select id="itemPattern">
+            <option value="plain">سادة</option>
+            <option value="striped">مخطط</option>
+            <option value="checkered">مقلم / كاروهات</option>
+            <option value="printed">مطبوع / عليه رسمة</option>
+            <option value="patterned">منقوش</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">الموسم المناسب</span>
+          <select id="itemSeason">
+            <option value="all">كل المواسم</option>
+            <option value="summer">صيفي</option>
+            <option value="winter">شتوي</option>
+            <option value="between">خريفي/ربيعي</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="field-label">المناسبة</span>
+        <select id="itemOccasion">
+          <option value="any">تنفع في كل المناسبات</option>
+          <option value="casual">كاجوال</option>
+          <option value="formal">رسمي / كلاسيك</option><option value="semiformal">سيمي فورمال</option>
+          <option value="sport">رياضي</option>
+          <option value="night">خروج بالليل</option>
+          <option value="work">شغل / جامعة</option>
+        </select>
+      </label>
+
+      <div class="grid-2">
+        <label class="switch-field">
+          <span>
+            <span class="field-label">متاحة دلوقتي؟</span>
+            <small>لو مقفولة مش هتدخل في أي اختيار عشوائي</small>
+          </span>
+          <input type="checkbox" id="itemAvailable" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <label class="switch-field">
+        <span>
+          <span class="field-label">قطعة لوحدها؟</span>
+          <small>تيشرت رياضي مثلًا — ما يتلبسش فوقه أو تحته حاجة في الطقم</small>
+        </span>
+        <input type="checkbox" id="itemStandalone">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">ملاحظات (اختياري)</span>
+        <textarea id="itemNotes" rows="2" placeholder="أي حاجة تفتكرها عن القطعة دي…"></textarea>
+      </label>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="saveItemBtn">احفظ القطعة</button>
+        <button type="button" class="btn-secondary" id="cancelFormBtn">إلغاء</button>
+      </div>
+    </form>
+
+    <div class="filters-row">
+      <input type="search" id="wardrobeSearch" placeholder="دوّر باسم القطعة أو اللون أو النوع…" aria-label="بحث في الدولاب">
+      <select id="colorFilter" aria-label="فلترة حسب اللون">
+        <option value="all">كل الألوان</option>
+      </select>
+    </div>
+    <div class="chips-row" id="groupFilterChips" role="group" aria-label="فلترة حسب النوع">
+      <button type="button" class="chip active" data-group="all">الكل</button>
+      <button type="button" class="chip" data-group="innerTop">تحت الجاكيت</button>
+      <button type="button" class="chip" data-group="outerTop">جواكت وبالطوهات</button>
+      <button type="button" class="chip" data-group="bottom">بناطيل</button>
+      <button type="button" class="chip" data-group="shoes">كوتشيهات</button>
+      <button type="button" class="chip" data-group="accessory">إكسسوارات</button>
+    </div>
+    <label class="only-available">
+      <input type="checkbox" id="onlyAvailableToggle"> المتاح بس
+    </label>
+
+    <div id="wardrobeGrid" class="wardrobe-grid"></div>
+
+    <div id="wardrobeEmpty" class="card empty-card" hidden>
+      <div class="empty-icon" aria-hidden="true">🧺</div>
+      <h3 id="wardrobeEmptyTitle">دولابك فاضي لسه</h3>
+      <p id="wardrobeEmptyText">أضيف أول قطعة بصورتها وتصنيفها، وبعدها الأبلكيشن هيعرف يختارلك أطقم متناسقة.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn-primary" id="seedBtnWardrobe">🧪 جرّب ببيانات تجريبية</button>
+        <button type="button" class="btn-secondary" id="emptyAddBtn">+ أضيف قطعة</button>
+      </div>
+    </div>
+
+    <div class="card backup-card">
+      <h3>نسخة احتياطية على جهازك</h3>
+      <p class="hint">كل حاجة متخزنة لوكال في متصفح الجهاز ده، مفيش أي داتابيز أونلاين. اعمل نسخة احتياطية قبل ما تغيّر المتصفح أو تمسح بياناته.</p>
+      <div class="backup-actions">
+        <button type="button" class="btn-secondary" id="exportBtn">⬇ صدّر نسخة احتياطية</button>
+        <label class="btn-ghost file-btn" for="importInput">⬆ استورد نسخة</label>
+        <input type="file" id="importInput" accept="application/json,.json" hidden>
+      </div>
+      <p class="hint" id="backupMessage" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- ===== صفحة السجل ===== -->
+  <section id="page-history" class="page">
+    <div class="section-head">
+      <div>
+        <h2>الإعدادات والسجل</h2>
+        <p class="hint">الأطقم اللي أكدت إنك لبستها — وبيتحسب منع التكرار منها</p>
+      </div>
+      <button type="button" id="clearHistoryBtn" class="btn-ghost danger">امسح السجل</button>
+    </div>
+    <div class="card">
+      <h3>⚙️ الإعدادات</h3>
+      <label class="field" id="cooldownFieldSettings">
+        <span class="field-label">مدة منع تكرار الطقم (يوم)</span>
+        <span class="number-wrap">
+          <input type="number" id="cooldownDaysSettings" min="0" max="60" step="1" value="7" inputmode="numeric">
+          <span>يوم</span>
+        </span>
+        <small>القطع الأساسية (تيشرت/جاكيت) كمان بتتجنب إعادة استخدامها في آخر 3–5 أيام تلقائيًا، والكوتشي والبناطيل الأساسية بتتكرر بمعدل طبيعي أكتر.</small>
+      </label>
+      <div class="field">
+        <span class="field-label">تكرار الأطقم</span>
+        <div class="segmented repeat-mode-group" role="group" aria-label="تكرار الأطقم">
+          <button type="button" data-value="cooldown" class="active">منع التكرار (حسب الأيام)</button>
+          <button type="button" data-value="allow">تكرار عادي</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <button type="button" class="btn-secondary theme-toggle-btn">🌙 الوضع الليلي</button>
+        <button type="button" class="btn-secondary lang-toggle-btn">English</button>
+      </div>
+    </div>
+    <div id="historyList"></div>
+    <div id="historyEmpty" class="card empty-card" hidden>
+      <div class="empty-icon" aria-hidden="true">📅</div>
+      <h3>لسه ما سجلتش أي طقم</h3>
+      <p>لما يعجبك طقم دوس «هلبس الطقم ده النهارده» وهيظهر هنا، ومش هيتكرر تاني قبل ما المدة اللي حددتها تعدي.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav" aria-label="التنقل السفلي">
+  <button type="button" class="bottom-btn active" data-page="home"><span aria-hidden="true">🎲</span>اختارلي</button>
+  <button type="button" class="bottom-btn" data-page="wardrobe"><span aria-hidden="true">👕</span>دولابي</button>
+  <button type="button" class="bottom-btn" data-page="history"><span aria-hidden="true">📅</span>السجل</button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
