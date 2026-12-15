@@ -968,7 +968,7 @@ function createSeedItems(now) {
     mk('بنطلون رياضي أحمر', 'bottom', 'pants', 'regular', 'red', { material: 'sport', photo: 'demo-images/pants-05.jpg' }),
     mk('بنطلون بيج', 'bottom', 'pants', 'regular', 'beige', { material: 'fabric', photo: 'demo-images/pants-06.jpg' }),
     mk('جينز رمادي باهت', 'bottom', 'jeans', 'straight', 'grey', { material: 'denim', photo: 'demo-images/pants-07.jpg' }),
-    mk('جينز أزرق مطوي', 'bottom', 'jeans', 'straight', 'blue', { material: 'denim', photo: 'demo-images/pants-08.jpg' }),
+    mk('بنطلون رياضي أسود', 'bottom', 'pants', 'regular', 'black', { material: 'sport', photo: 'demo-images/pants-08.jpg' }),
     mk('سويت بانتس رمادي', 'bottom', 'joggers', 'regular', 'grey', { material: 'sport', photo: 'demo-images/pants-09.jpg' }),
     mk('بنطلون أسود واسع', 'bottom', 'pants', 'wideleg', 'black', { material: 'fabric', photo: 'demo-images/pants-10.jpg' }),
     mk('كوتشي أسود وأبيض', 'shoes', 'sneakers', '', 'black', { secondaryColor: 'white', photo: 'demo-images/shoes-01.jpg' }),
