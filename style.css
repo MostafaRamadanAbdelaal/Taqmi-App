@@ -305,7 +305,9 @@ select option{background:#fffdf8;color:var(--ink)}
 .empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 
 /* ===== الدولاب ===== */
-.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:nowrap}
+.section-head>div{min-width:0}
+.section-head .btn-primary,.section-head .btn-ghost{flex:none;white-space:nowrap}
 .filters-row{margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
 .chips-row{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips-row::-webkit-scrollbar{display:none}
