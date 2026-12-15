@@ -163,8 +163,13 @@
       <button type="button" id="toggleFormBtn" class="btn-primary">+ أضيف قطعة</button>
     </div>
 
+    <div class="form-backdrop" id="formBackdrop" hidden>
+    <div class="form-modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
     <form id="itemForm" class="card form-card" hidden>
-      <h3 id="formTitle">أضيف قطعة جديدة</h3>
+      <div class="form-head">
+        <h3 id="formTitle">أضيف قطعة جديدة</h3>
+        <button type="button" class="form-close-btn" id="closeFormBtn" aria-label="إغلاق">×</button>
+      </div>
       <input type="hidden" id="itemId">
 
       <div class="photo-drop" id="photoDrop">
@@ -183,7 +188,6 @@
         <div class="color-chips" id="detectedChips"></div>
         <button type="button" class="btn-ghost small" id="addDetectedBtn">+ أضيف لون آخر</button>
         <div class="color-chips" id="addColorPalette" hidden></div>
-        <p class="hint">الأول هو اللون الأساسي والتاني ثانوي — دوس × على أي لون عشان تشيله، ودوس «+ أضيف لون آخر» واختار من الباليتة اللي هتظهر لك.</p>
       </div>
 
       <label class="field">
@@ -191,7 +195,7 @@
         <input type="text" id="itemName" placeholder="مثال: تيشيرت أبيض أوفر سايز، جاكيت جينز أزرق…" autocomplete="off">
       </label>
 
-      <div class="grid-2">
+      <div class="grid-2 form-pair">
         <label class="field">
           <span class="field-label">نوع القطعة *</span>
           <select id="itemGroup" required>
@@ -211,7 +215,7 @@
         </label>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2 form-pair">
         <label class="field" id="fitField">
           <span class="field-label">الستايل / القصة</span>
           <select id="itemFit">
@@ -233,7 +237,7 @@
         </label>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2 form-pair">
         <label class="field">
           <span class="field-label">النقشة</span>
           <select id="itemPattern">
@@ -255,42 +259,47 @@
         </label>
       </div>
 
-      <label class="field">
-        <span class="field-label">المناسبة</span>
-        <select id="itemOccasion">
-          <option value="any">تنفع في كل المناسبات</option>
-          <option value="casual">كاجوال</option>
-          <option value="formal">رسمي / كلاسيك</option><option value="semiformal">سيمي فورمال</option>
-          <option value="sport">رياضي</option>
-          <option value="night">خروج بالليل</option>
-          <option value="work">شغل / جامعة</option>
-        </select>
+      <div class="grid-2 form-pair">
+        <label class="field">
+          <span class="field-label">المناسبة</span>
+          <select id="itemOccasion">
+            <option value="any">تنفع في كل المناسبات</option>
+            <option value="casual">كاجوال</option>
+            <option value="formal">رسمي / كلاسيك</option><option value="semiformal">سيمي فورمال</option>
+            <option value="sport">رياضي</option>
+            <option value="night">خروج بالليل</option>
+            <option value="work">شغل / جامعة</option>
+          </select>
+        </label>
+        <div class="field">
+          <span class="field-label">ملاحظات (اختياري)</span>
+          <button type="button" class="btn-secondary notes-toggle-btn" id="notesToggleBtn">📝 ملاحظة</button>
+        </div>
+      </div>
+
+      <label class="field" id="notesField" hidden>
+        <span class="field-label">ملاحظاتك</span>
+        <textarea id="itemNotes" rows="2" placeholder="أي حاجة تفتكرها عن القطعة دي…"></textarea>
       </label>
 
-      <div class="grid-2">
+      <div class="grid-2 form-pair form-switches">
         <label class="switch-field">
           <span>
             <span class="field-label">متاحة دلوقتي؟</span>
-            <small>لو مقفولة مش هتدخل في أي اختيار عشوائي</small>
+            <small>مش هتدخل في الاختيار العشوائي</small>
           </span>
           <input type="checkbox" id="itemAvailable" checked>
           <span class="switch" aria-hidden="true"></span>
         </label>
+        <label class="switch-field">
+          <span>
+            <span class="field-label">قطعة لوحدها؟</span>
+            <small>ما يتلبسش فوقه أو تحته حاجة في الطقم</small>
+          </span>
+          <input type="checkbox" id="itemStandalone">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
       </div>
-
-      <label class="switch-field">
-        <span>
-          <span class="field-label">قطعة لوحدها؟</span>
-          <small>تيشرت رياضي مثلًا — ما يتلبسش فوقه أو تحته حاجة في الطقم</small>
-        </span>
-        <input type="checkbox" id="itemStandalone">
-        <span class="switch" aria-hidden="true"></span>
-      </label>
-
-      <label class="field">
-        <span class="field-label">ملاحظات (اختياري)</span>
-        <textarea id="itemNotes" rows="2" placeholder="أي حاجة تفتكرها عن القطعة دي…"></textarea>
-      </label>
 
       <p class="form-error" id="formError" role="alert" hidden></p>
       <div class="form-actions">
@@ -298,6 +307,8 @@
         <button type="button" class="btn-secondary" id="cancelFormBtn">إلغاء</button>
       </div>
     </form>
+    </div>
+    </div>
 
     <div class="filters-row">
       <input type="search" id="wardrobeSearch" placeholder="دوّر باسم القطعة أو اللون أو النوع…" aria-label="بحث في الدولاب">

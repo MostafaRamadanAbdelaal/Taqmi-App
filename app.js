@@ -1275,7 +1275,7 @@ var EN_DICT = {
   'اللون الأساسي *': 'Main color *',
   'لون تاني في القطعة (اختياري — دوس تاني على نفس اللون عشان تلغيه)': 'Second color (optional — tap again to clear)',
   'متاحة دلوقتي؟': 'Available now?',
-  'لو مقفولة مش هتدخل في أي اختيار عشوائي': 'Turned-off items never enter a random pick',
+  'مش هتدخل في الاختيار العشوائي': 'Excluded from random picks',
   'ملاحظات (اختياري)': 'Notes (optional)',
   'احفظ القطعة': 'Save item',
   'إلغاء': 'Cancel',
@@ -1290,7 +1290,7 @@ var EN_DICT = {
   'تكرار عادي': 'Allow repeats',
   '«تكرار عادي» بيلغي منع التكرار وانتظار القطع الأساسية — أي طقم يقدر يتكرر فورًا.': '"Allow repeats" cancels the cooldown and the main-piece waiting — any outfit can repeat immediately.',
   'قطعة لوحدها؟': 'Worn on its own?',
-  'تيشرت رياضي مثلًا — ما يتلبسش فوقه أو تحته حاجة في الطقم': 'e.g. a sports tee — nothing is worn over or under it in the outfit',
+  'ما يتلبسش فوقه أو تحته حاجة في الطقم': 'Nothing is worn over or under it in the outfit',
   'المتاح بس': 'Available only',
   'دولابك فاضي لسه': 'Your wardrobe is still empty',
   'أضيف أول قطعة بصورتها وتصنيفها، وبعدها الأبلكيشن هيعرف يختارلك أطقم متناسقة.': 'Add your first item with a photo and category, then the app can pick matching outfits for you.',
@@ -1816,6 +1816,23 @@ function populateTypes() {
   $('fitField').style.display = fits.length ? '' : 'none';
 }
 
+function isFormOpen_() {
+  var bd = $('formBackdrop');
+  return bd ? !bd.hidden : !$('itemForm').hidden;
+}
+function setFormVisible_(show) {
+  var bd = $('formBackdrop');
+  if (bd) bd.hidden = !show;
+  $('itemForm').hidden = !show;
+  document.body.classList.toggle('form-open', !!show);
+  $('toggleFormBtn').textContent = show ? L2('إغلاق النموذج', 'Close form') : L2('+ أضيف قطعة', '+ Add item');
+}
+function setNotesVisible_(show) {
+  var f = $('notesField'), b = $('notesToggleBtn');
+  if (!f) return;
+  f.hidden = !show;
+  if (b) b.textContent = show ? L2('📝 إخفاء', '📝 Hide') : L2('📝 ملاحظة', '📝 Note');
+}
 function resetForm() {
   $('itemForm').reset();
   $('itemId').value = '';
@@ -1831,6 +1848,7 @@ function resetForm() {
   $('formError').hidden = true;
   $('formTitle').textContent = L2('أضيف قطعة جديدة', 'Add a new item');
   $('saveItemBtn').textContent = L2('احفظ القطعة', 'Save item');
+  setNotesVisible_(false);
 }
 function updatePhotoPreview() {
   var img = $('photoPreview'), label = $('photoLabel'), rmBtn = $('removePhotoBtn');
@@ -1867,17 +1885,13 @@ function openFormForEdit(item) {
   updatePhotoPreview();
   $('formTitle').textContent = L2('تعديل: ', 'Edit: ') + (item.name || '');
   $('saveItemBtn').textContent = L2('احفظ التعديلات', 'Save changes');
-  $('itemForm').hidden = false;
-  $('toggleFormBtn').textContent = L2('إغلاق النموذج', 'Close form');
-  $('itemForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setNotesVisible_(!!(item.notes && String(item.notes).trim()));
+  setFormVisible_(true);
 }
 function toggleForm(show) {
-  var form = $('itemForm');
-  var willShow = (typeof show === 'boolean') ? show : form.hidden;
+  var willShow = (typeof show === 'boolean') ? show : !isFormOpen_();
   if (willShow && !$('itemId').value) resetForm();
-  form.hidden = !willShow;
-  $('toggleFormBtn').textContent = willShow ? L2('إغلاق النموذج', 'Close form') : L2('+ أضيف قطعة', '+ Add item');
-  if (willShow) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setFormVisible_(willShow);
 }
 
 function formError(msg) {
@@ -2069,7 +2083,8 @@ async function init() {
       refreshColorChips();
       renderAll();
       if (currentOutfit) renderOutfit(currentOutfit);
-      $('toggleFormBtn').textContent = $('itemForm').hidden ? L2('+ أضيف قطعة', '+ Add item') : L2('إغلاق النموذج', 'Close form');
+      $('toggleFormBtn').textContent = isFormOpen_() ? L2('إغلاق النموذج', 'Close form') : L2('+ أضيف قطعة', '+ Add item');
+      setNotesVisible_(!$('notesField').hidden);
     });
   });
   var cdSettingsInput = $('cooldownDaysSettings');
@@ -2227,6 +2242,18 @@ async function init() {
   // نموذج الإضافة
   $('toggleFormBtn').addEventListener('click', function () { toggleForm(); });
   $('cancelFormBtn').addEventListener('click', function () { resetForm(); toggleForm(false); });
+  $('closeFormBtn').addEventListener('click', function () { resetForm(); toggleForm(false); });
+  $('notesToggleBtn').addEventListener('click', function () {
+    var show = $('notesField').hidden;
+    setNotesVisible_(show);
+    if (show) $('itemNotes').focus();
+  });
+  $('formBackdrop').addEventListener('click', function (ev) {
+    if (ev.target === $('formBackdrop')) { resetForm(); toggleForm(false); }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && isFormOpen_()) { resetForm(); toggleForm(false); }
+  });
   $('emptyAddBtn').addEventListener('click', function () { toggleForm(true); });
   $('itemGroup').addEventListener('change', populateTypes);
   // (مفيش سبب للإغلاق: الزرار بيقلب القطعة متاحة/مش متاحة على طول)

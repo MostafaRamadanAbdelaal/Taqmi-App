@@ -390,19 +390,40 @@ select option{background:#fffdf8;color:var(--ink)}
 .photo-icon{font-size:38px}
 .photo-label small{color:var(--muted);font-weight:400}
 #photoPreview{max-width:100%;max-height:240px;border-radius:14px;margin-top:8px;box-shadow:var(--shadow-glass)}
-.color-chips{display:flex;flex-wrap:wrap;gap:8px}
+.color-chips{display:flex;flex-wrap:wrap;gap:7px}
 .color-chip{
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;max-width:100%;
   background:var(--chip-bg);border:1.5px solid var(--glass-border);
-  border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;color:var(--ink-soft);
+  border-radius:999px;padding:5px 9px;font-weight:700;font-size:12.5px;color:var(--ink-soft);
   transition:all .15s ease;
 }
 .color-chip:hover{background:#fff;transform:translateY(-1px)}
-.color-chip .swatch{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(38,32,25,.25)}
+.color-chip .swatch{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(38,32,25,.25);flex:none}
 .color-chip.selected{border-color:var(--clay);background:var(--clay-soft);color:var(--ink);box-shadow:0 0 0 3px var(--clay-soft)}
 .form-error{background:rgba(179,38,30,.09);color:#b3261e;border:1px solid rgba(179,38,30,.25);border-radius:14px;padding:10px 12px;font-weight:700}
 .form-actions{display:flex;gap:10px;flex-wrap:wrap}
 .form-actions .btn-primary{flex:1;min-width:160px}
+
+/* ===== بوب-أب إضافة/تعديل قطعة (نافذة منبثقة فوق الصفحة) ===== */
+body.form-open{overflow:hidden}
+.form-backdrop{position:fixed;inset:0;z-index:60;background:rgba(38,32,25,.48);display:flex;align-items:flex-start;justify-content:center;padding:max(16px,4vh) 10px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.form-modal{width:min(660px,100%);animation:formPop .22s ease}
+@keyframes formPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.form-modal .form-card{margin-bottom:0;background:#fffdf8}
+[data-theme="dark"] .form-modal .form-card{background:#2b251f}
+.form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.form-head h3{margin:0}
+.form-close-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--glass-line);background:rgba(38,32,25,.06);color:var(--ink);font-size:20px;line-height:1;font-weight:800;cursor:pointer}
+.form-close-btn:hover{background:rgba(179,38,30,.12);color:#b3261e}
+#removePhotoBtn{display:inline-block;margin-top:12px;background:#b3261e;color:#fff7ee;border:1px solid rgba(0,0,0,.18);padding:9px 20px;border-radius:12px;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(179,38,30,.35)}
+#removePhotoBtn:hover{background:#9a1f18;color:#fff7ee}
+/* أزواج الفيلدز جنب بعض: كل فيلد بياخد حجم أكبر قيمة جواه */
+.form-card .form-pair{display:flex;flex-wrap:nowrap;gap:12px;align-items:flex-start}
+.form-card .form-pair>.field{flex:0 1 auto;min-width:0}
+.form-card .form-pair select{field-sizing:content;width:auto;max-width:100%}
+.form-card .form-switches>.switch-field{flex:1 1 0;min-width:0}
+.notes-toggle-btn{white-space:nowrap}
+@media(max-width:560px){.form-card .form-pair select{font-size:13.5px;padding-top:10px;padding-bottom:10px;padding-inline-start:8px;padding-inline-end:2rem}.form-card .form-pair{gap:9px}.form-backdrop{padding-inline:6px}.form-modal .form-card{padding:14px}.detected-box{padding:10px}}
 
 /* ===== السجل ===== */
 .history-entry{
@@ -443,13 +464,13 @@ select option{background:#fffdf8;color:var(--ink)}
 
 /* ===== توست ===== */
 .toast{
-  position:fixed;bottom:104px;inset-inline-start:50%;transform:translateX(50%);
-  background:rgba(38,32,25,.92);
+  position:fixed;bottom:104px;left:0;right:0;margin-inline:auto;
+  background:rgba(38,32,25,.94);
   -webkit-backdrop-filter:var(--blur-soft);
   backdrop-filter:var(--blur-soft);
-  color:#fdf8ee;padding:12px 20px;border-radius:999px;font-weight:700;
-  box-shadow:0 14px 34px rgba(38,32,25,.35);z-index:50;max-width:92vw;text-align:center;
-  border:1px solid rgba(255,255,255,.18);
+  color:#fdf8ee;padding:10px 16px;border-radius:14px;font-weight:700;font-size:14.5px;line-height:1.5;
+  box-shadow:0 14px 34px rgba(38,32,25,.35);z-index:80;width:fit-content;max-width:min(92vw,540px);text-align:center;
+  border:1px solid rgba(255,255,255,.18);overflow-wrap:break-word;
 }
 @media(min-width:640px){.toast{bottom:28px}}
 
@@ -545,13 +566,13 @@ select option{background:#fffdf8;color:var(--ink)}
 .detected-chip{cursor:default}
 .detected-chip .remove-x{
   display:inline-flex;align-items:center;justify-content:center;
-  width:20px;height:20px;border-radius:50%;background:rgba(179,38,30,.12);color:#b3261e;
-  font-weight:900;font-size:14px;line-height:1;cursor:pointer;flex:none;
+  width:18px;height:18px;border-radius:50%;background:rgba(179,38,30,.12);color:#b3261e;
+  font-weight:900;font-size:12px;line-height:1;cursor:pointer;flex:none;
 }
 .detected-chip .remove-x:hover{background:rgba(179,38,30,.25)}
 .detected-chip .role-badge{
-  font-size:10px;font-weight:800;color:#fff7ee;background:var(--clay);
-  padding:1px 8px;border-radius:999px;
+  font-size:9px;font-weight:800;color:#fff7ee;background:var(--clay);
+  padding:1px 6px;border-radius:999px;white-space:nowrap;
 }
 #addColorPalette{margin-top:10px}
 @media(max-width:480px){
