@@ -230,8 +230,6 @@ select option{background:#fffdf8;color:var(--ink)}
 .stat-block+.stat-block{border-inline-start:1px solid #efe6d6}
 .stat-block b{display:block;font-size:1.35rem;line-height:1.1;color:#262019}
 .stat-block span{display:block;font-size:.7rem;color:#8a7d6b;font-weight:700;margin-top:1px}
-.stat-bar{height:5px;border-radius:99px;background:#f0e7d6;margin-top:6px;overflow:hidden}
-.stat-bar i{display:block;height:100%;width:var(--v,0%);background:linear-gradient(90deg,var(--clay),var(--gold));border-radius:99px}
 .stat-block.off b{color:#8a7d6b}
 
 /* ===== الطقم الناتج ===== */
@@ -600,7 +598,6 @@ body.form-open{overflow:hidden}
 [data-theme="dark"] .stat-block b{color:var(--ink)}
 [data-theme="dark"] .stat-block span{color:var(--muted)}
 [data-theme="dark"] .stat-block+.stat-block{border-inline-start-color:rgba(255,255,255,.12)}
-[data-theme="dark"] .stat-bar{background:rgba(255,255,255,.12)}
 [data-theme="dark"] .demo-settings-box{background:linear-gradient(135deg,rgba(58,45,32,.92),rgba(43,33,24,.92));border-color:rgba(203,122,68,.5)}
 
 /* بلور خفيف بس للعناصر المثبتة (توب بار وبوتم ناف) — الباقي من غير أي backdrop-filter للأداء */

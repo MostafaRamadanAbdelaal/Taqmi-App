@@ -1419,10 +1419,8 @@ function renderStats() {
   var totalAvail = items.filter(function (it) { return it.available; }).length;
   var offCount = items.length - totalAvail;
   var counts = [availableCount('innerTop'), availableCount('outerTop'), availableCount('bottom'), availableCount('shoes')];
-  var maxCount = Math.max.apply(null, counts.concat([1]));
   function statBlock(label, emoji, n, off) {
-    var pct = off ? Math.round((n / Math.max(1, items.length)) * 100) : Math.round((n / maxCount) * 100);
-    return '<div class="stat-block' + (off ? ' off' : '') + '"><b>' + n + '</b><span>' + emoji + ' ' + label + '</span><div class="stat-bar"><i style="--v:' + Math.max(6, pct) + '%"></i></div></div>';
+    return '<div class="stat-block' + (off ? ' off' : '') + '"><b>' + n + '</b><span>' + emoji + ' ' + label + '</span></div>';
   }
   row.innerHTML =
     '<div class="stats-card"><div class="stats-head"><span>📊 ' + L2('إحصائيات دولابك', 'Your wardrobe stats') + '</span><span>' + L2('متاح دلوقتي', 'Available now') + '</span></div><div class="stats-grid">' +
@@ -1500,7 +1498,7 @@ function renderWardrobe() {
       '<div class="item-status-row">' + badge +
         '<label class="avail-toggle" title="' + L2('متاحة أو لأ (دوسة واحدة بتغيّر الحالة)', 'Available toggle (one tap flips it)') + '">' +
           '<input type="checkbox" data-avail="' + escapeHtml(it.id) + '"' + (it.available ? ' checked' : '') + '>' +
-          '<span class="switch" aria-hidden="true"></span><span>' + (it.available ? L2('متاحة', 'Available') : L2('غير متاح', 'Unavailable')) + '</span>' +
+          '<span class="switch" aria-hidden="true"></span>' +
         '</label>' +
       '</div>' +
       '</div>' +
@@ -2212,8 +2210,6 @@ async function init() {
         bdEl.classList.toggle('off', !item.available);
         bdEl.textContent = item.available ? L2('متاحة', 'Available') : L2('غير متاح', 'Unavailable');
       }
-      var labSpans = card.querySelectorAll('.avail-toggle > span');
-      if (labSpans.length > 1) labSpans[1].textContent = item.available ? L2('متاحة', 'Available') : L2('غير متاح', 'Unavailable');
       setTimeout(renderWardrobe, 620);
     } else {
       renderWardrobe();
