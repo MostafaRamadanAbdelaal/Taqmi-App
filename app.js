@@ -936,27 +936,45 @@ function createSeedItems(now) {
     var o = { name: n, group: group, type: type, fit: fit || '', primaryColor: color, secondaryColor: '' };
     if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
     o.id = 'seed-' + now + '-' + Math.random().toString(36).slice(2, 9);
-    o.photo = null; o.available = true; o.unavailableReason = '';
+    o.photo = o.photo || null; o.available = true; o.unavailableReason = '';
     o.standalone = !!o.standalone;
     o.material = o.material || ''; o.pattern = o.pattern || 'plain';
     o.season = o.season || 'all'; o.occasion = o.occasion || 'any'; o.notes = '';
     o.createdAt = now; o.updatedAt = now;
     return o;
   }
+  // النسخة التجريبية: 30 قطعة (15 تيشرت + 10 بناطيل + 5 كوتشيات) بصور منتجات محلية
   return [
-    mk('تيشرت أبيض', 'innerTop', 'tshirt', 'oversize', 'white', { material: 'cotton' }),
-    mk('تيشرت أسود', 'innerTop', 'tshirt', 'boxy', 'black', { material: 'cotton' }),
-    mk('قميص بيج', 'innerTop', 'shirt', 'regular', 'beige', { material: 'cotton' }),
-    mk('سويت شيرت كريمي', 'innerTop', 'sweatshirt-light', 'regular', 'offwhite'),
-    mk('جاكيت جينز أزرق', 'outerTop', 'denim-jacket', 'regular', 'lightblue', { material: 'denim', season: 'between' }),
-    mk('بالطو جملي', 'outerTop', 'coat', 'regular', 'tan', { material: 'wool', season: 'winter' }),
-    mk('هودي رمادي', 'outerTop', 'hoodie', 'oversize', 'grey', { season: 'winter' }),
-    mk('جينز أزرق ستريت', 'bottom', 'jeans', 'straight', 'lightblue', { material: 'denim' }),
-    mk('بنطلون أسود سكيني', 'bottom', 'pants', 'skinny', 'black'),
-    mk('كارجو زيتي واسع', 'bottom', 'cargo', 'baggy', 'olive'),
-    mk('بنطلون كريمي وايد ليج', 'bottom', 'pants', 'wideleg', 'offwhite', { season: 'between' }),
-    mk('كوتشي أبيض', 'shoes', 'sneakers', '', 'white', { secondaryColor: 'black' }),
-    mk('كوتشي أسود', 'shoes', 'sneakers', '', 'black')
+    mk('تيشرت أبيض', 'innerTop', 'tshirt', 'regular', 'white', { material: 'cotton', photo: 'demo-images/tee-01.jpg' }),
+    mk('تيشرت أسود', 'innerTop', 'tshirt', 'boxy', 'black', { material: 'cotton', photo: 'demo-images/tee-02.jpg' }),
+    mk('تيشرت كحلي', 'innerTop', 'tshirt', 'regular', 'navy', { photo: 'demo-images/tee-03.jpg' }),
+    mk('تيشرت رمادي', 'innerTop', 'tshirt', 'oversize', 'grey', { photo: 'demo-images/tee-04.jpg' }),
+    mk('تيشرت بيج', 'innerTop', 'tshirt', 'regular', 'beige', { photo: 'demo-images/tee-05.jpg' }),
+    mk('تيشرت زيتي', 'innerTop', 'tshirt', 'boxy', 'olive', { photo: 'demo-images/tee-06.jpg' }),
+    mk('تيشرت أزرق فاتح', 'innerTop', 'tshirt', 'regular', 'lightblue', { photo: 'demo-images/tee-07.jpg' }),
+    mk('قميص أبيض', 'innerTop', 'shirt', 'regular', 'white', { material: 'cotton', photo: 'demo-images/tee-08.jpg' }),
+    mk('قميص أزرق فاتح', 'innerTop', 'shirt', 'slim', 'lightblue', { photo: 'demo-images/tee-09.jpg' }),
+    mk('بلوفر كريمي', 'innerTop', 'sweater', 'regular', 'offwhite', { material: 'wool', season: 'winter', photo: 'demo-images/tee-10.jpg' }),
+    mk('بلوفر رمادي غامق', 'innerTop', 'sweater', 'regular', 'charcoal', { material: 'wool', season: 'winter', photo: 'demo-images/tee-11.jpg' }),
+    mk('سويت شيرت كحلي', 'innerTop', 'sweatshirt-light', 'regular', 'navy', { photo: 'demo-images/tee-12.jpg' }),
+    mk('هودي خفيف رمادي', 'innerTop', 'hoodie-light', 'oversize', 'grey', { season: 'winter', photo: 'demo-images/tee-13.jpg' }),
+    mk('تيشرت مخطط', 'innerTop', 'tshirt', 'regular', 'white', { secondaryColor: 'navy', pattern: 'striped', photo: 'demo-images/tee-14.jpg' }),
+    mk('تيشرت عنابي', 'innerTop', 'tshirt', 'regular', 'burgundy', { photo: 'demo-images/tee-15.jpg' }),
+    mk('بنطلون جينز أزرق', 'bottom', 'jeans', 'straight', 'lightblue', { material: 'denim', photo: 'demo-images/pants-01.jpg' }),
+    mk('جينز أسود سكيني', 'bottom', 'jeans', 'skinny', 'black', { material: 'denim', photo: 'demo-images/pants-02.jpg' }),
+    mk('جينز أزرق غامق', 'bottom', 'jeans', 'straight', 'blue', { material: 'denim', photo: 'demo-images/pants-03.jpg' }),
+    mk('كارجو زيتي واسع', 'bottom', 'cargo', 'baggy', 'olive', { photo: 'demo-images/pants-04.jpg' }),
+    mk('كارجو أسود', 'bottom', 'cargo', 'baggy', 'black', { photo: 'demo-images/pants-05.jpg' }),
+    mk('بنطلون بيج واسع', 'bottom', 'pants', 'wideleg', 'beige', { material: 'fabric', season: 'between', photo: 'demo-images/pants-06.jpg' }),
+    mk('بنطلون رمادي قماش', 'bottom', 'pants', 'regular', 'grey', { material: 'fabric', photo: 'demo-images/pants-07.jpg' }),
+    mk('تشينو جملي', 'bottom', 'chinos', 'regular', 'tan', { photo: 'demo-images/pants-08.jpg' }),
+    mk('سويت بانتس رمادي', 'bottom', 'joggers', 'regular', 'grey', { material: 'sport', photo: 'demo-images/pants-09.jpg' }),
+    mk('شورت كحلي', 'bottom', 'shorts', 'regular', 'navy', { season: 'summer', photo: 'demo-images/pants-10.jpg' }),
+    mk('كوتشي أبيض', 'shoes', 'sneakers', '', 'white', { secondaryColor: 'black', photo: 'demo-images/shoes-01.jpg' }),
+    mk('كوتشي أسود', 'shoes', 'sneakers', '', 'black', { photo: 'demo-images/shoes-02.jpg' }),
+    mk('كوتشي رياضي أحمر', 'shoes', 'runner', '', 'red', { material: 'sport', occasion: 'sport', photo: 'demo-images/shoes-03.jpg' }),
+    mk('جزمة بني كلاسيك', 'shoes', 'classic-shoes', '', 'brown', { material: 'leather', photo: 'demo-images/shoes-04.jpg' }),
+    mk('بوت أسود', 'shoes', 'boots', '', 'black', { material: 'leather', photo: 'demo-images/shoes-05.jpg' })
   ];
 }
 
@@ -1202,8 +1220,13 @@ var EN_DICT = {
   '🎲 اختارلي طقم': '🎲 Pick my outfit',
   'إلغاء التثبيت': 'Unpin',
   'عايز تلبس إيه النهارده؟': 'What do you want to wear today?',
-  'القطعة الخارجية (جاكيت / بالطو / هودي)': 'Outer layer (jacket / coat / hoodie)',
-  'تلقائي': 'Auto', 'لازم جاكيت / بالطو': 'Must have jacket / coat', 'من غير جاكيت': 'No jacket',
+  'لازم تلبس جاكيت؟': 'Must you wear a jacket?',
+  'تلقائي': 'Auto', 'لازم': 'Required', 'مش لازم': 'Not required',
+  '🧪 جرّب النسخة التجريبية ←': '🧪 Try the demo version →',
+  '🧪 عايز تجرب بسرعة؟ فعّل النسخة التجريبية من الإعدادات ←': '🧪 Want to try quickly? Enable the demo version in Settings →',
+  '🧪 النسخة التجريبية': '🧪 Demo version',
+  '🧪 فعّل النسخة التجريبية (30 قطعة)': '🧪 Enable the demo version (30 items)',
+  'إعدادات': 'Settings',
   'لو اخترت جاكيت أو بالطو، الأبلكيشن هيطلعلك معاه التيشرت أو القميص اللي هيتلبس تحته.': 'If you pick a jacket or coat, the app will also show the tee or shirt to wear underneath.',
   'ما تكررش الطقم ده قبل': "Don't repeat this outfit for",
   'يوم': 'days',
@@ -1333,12 +1356,20 @@ function applyLang() {
     : 'What are you <span class="grad-text">wearing today?</span>';
   var ad = document.querySelector('.algo-details');
   if (ad) ad.innerHTML = rtl ? AR_ALGO_HTML : EN_ALGO_HTML;
+  var pn = $('privacyNote');
+  if (pn) pn.innerHTML = rtl
+    ? '🔒 <b>خصوصيتك على جهازك:</b> البرنامج بيشتغل على جهازك بالكامل — أي صور أو بيانات بترفعها بتتخزن عندك هنا بس، ولا بتتبعت لأي سيرفر ولا أي حد خارجي يقدر يوصلها أو يعرف عنها حاجة.'
+    : '🔒 <b>Your privacy stays on your device:</b> the app runs entirely on your device — any photos or data you upload are stored only here, never sent to any server, and no outsider can access or even know about them.';
+  var dd = $('demoDesc');
+  if (dd) dd.innerHTML = rtl
+    ? '30 قطعة جاهزة للتجربة: <b>15 تيشرت + 10 بناطيل + 5 كوتشيات</b>، بصور منتجات حقيقية الشكل على خلفية نضيفة ومخزنة جوه البرنامج (شغالة أوفلاين). القطع التجريبية قطع عادية — عدّلها أو امسحها من «دولابي» في أي وقت.'
+    : '30 ready-to-try items: <b>15 tees/tops + 10 pants + 5 shoes</b>, with realistic product-style photos on a clean background, stored inside the app (works offline). Demo items are regular items — edit or delete them from "My Wardrobe" anytime.';
   document.querySelectorAll('.bottom-btn').forEach(function (b) {
     b.childNodes.forEach(function (n) {
       if (n.nodeType === 3 && n.textContent.trim()) {
         n.textContent = LANG === 'en'
-          ? (b.dataset.page === 'home' ? 'Pick' : b.dataset.page === 'wardrobe' ? 'Wardrobe' : 'History')
-          : (b.dataset.page === 'home' ? 'اختارلي' : b.dataset.page === 'wardrobe' ? 'دولابي' : 'السجل');
+          ? (b.dataset.page === 'home' ? 'Pick' : b.dataset.page === 'wardrobe' ? 'Wardrobe' : 'Settings')
+          : (b.dataset.page === 'home' ? 'اختارلي' : b.dataset.page === 'wardrobe' ? 'دولابي' : 'إعدادات');
       }
     });
   });
@@ -1387,12 +1418,20 @@ function renderStats() {
   var row = $('statsRow');
   var totalAvail = items.filter(function (it) { return it.available; }).length;
   var offCount = items.length - totalAvail;
+  var counts = [availableCount('innerTop'), availableCount('outerTop'), availableCount('bottom'), availableCount('shoes')];
+  var maxCount = Math.max.apply(null, counts.concat([1]));
+  function statBlock(label, emoji, n, off) {
+    var pct = off ? Math.round((n / Math.max(1, items.length)) * 100) : Math.round((n / maxCount) * 100);
+    return '<div class="stat-block' + (off ? ' off' : '') + '"><b>' + n + '</b><span>' + emoji + ' ' + label + '</span><div class="stat-bar"><i style="--v:' + Math.max(6, pct) + '%"></i></div></div>';
+  }
   row.innerHTML =
-    '<span class="stat-chip">👕 ' + L2('تحت الجاكيت', 'Under-layer') + ' <b>' + availableCount('innerTop') + '</b> ' + L2('متاحة', 'available') + '</span>' +
-    '<span class="stat-chip">🧥 ' + L2('جواكت وبالطوهات', 'Jackets & coats') + ' <b>' + availableCount('outerTop') + '</b></span>' +
-    '<span class="stat-chip">👖 ' + L2('بناطيل', 'Bottoms') + ' <b>' + availableCount('bottom') + '</b></span>' +
-    '<span class="stat-chip">👟 ' + L2('كوتشيهات', 'Shoes') + ' <b>' + availableCount('shoes') + '</b></span>' +
-    '<span class="stat-chip">' + L2('القطع المقفولة حاليًا', 'Currently off') + ' <b>' + offCount + '</b></span>';
+    '<div class="stats-card"><div class="stats-head"><span>📊 ' + L2('إحصائيات دولابك', 'Your wardrobe stats') + '</span><span>' + L2('متاح دلوقتي', 'Available now') + '</span></div><div class="stats-grid">' +
+    statBlock(L2('تيشرتات', 'Tops'), '👕', counts[0]) +
+    statBlock(L2('جواكت', 'Jackets'), '🧥', counts[1]) +
+    statBlock(L2('بناطيل', 'Bottoms'), '👖', counts[2]) +
+    statBlock(L2('كوتشيهات', 'Shoes'), '👟', counts[3]) +
+    statBlock(L2('مقفولة حاليًا', 'Currently off'), '🚫', offCount, true) +
+    '</div></div>';
   var hint = $('availabilityHint');
   if (!items.length) hint.textContent = L2('لسه ما ضفتش أي قطعة. ابدأ من صفحة «دولابي».', 'No items yet. Start from the My Wardrobe page.');
   else if (offCount === 0) hint.textContent = L2('كل القطع متاحة حاليًا (' + items.length + ' قطعة).', 'All items are available (' + items.length + ' items).');
@@ -1452,19 +1491,20 @@ function renderWardrobe() {
     var pinned = settings.pinnedItemId === it.id;
     var badge = it.available
       ? '<span class="badge">' + L2('متاحة', 'Available') + '</span>'
-      : '<span class="badge off">' + L2('مش متاحة', 'Unavailable') + '</span>';
+      : '<span class="badge off">' + L2('غير متاح', 'Unavailable') + '</span>';
     return '<article class="item-card' + (it.available ? '' : ' is-off') + '" data-id="' + escapeHtml(it.id) + '">' +
       photoHtml(it, 'ph') +
       '<div class="item-body"><h3>' + escapeHtml(it.name) + '</h3>' +
       '<div class="item-sub">' + escapeHtml(typeLabel(it)) + (it.standalone ? ' • ' + L2('لوحدها', 'Standalone') : '') + '</div>' +
       '<div class="item-sub">' + pieceMetaHtml(it) + '</div>' +
-      badge +
+      '<div class="item-status-row">' + badge +
+        '<label class="avail-toggle" title="' + L2('متاحة أو لأ (دوسة واحدة بتغيّر الحالة)', 'Available toggle (one tap flips it)') + '">' +
+          '<input type="checkbox" data-avail="' + escapeHtml(it.id) + '"' + (it.available ? ' checked' : '') + '>' +
+          '<span class="switch" aria-hidden="true"></span><span>' + (it.available ? L2('متاحة', 'Available') : L2('غير متاح', 'Unavailable')) + '</span>' +
+        '</label>' +
+      '</div>' +
       '</div>' +
       '<div class="item-actions">' +
-        '<label class="avail-toggle" title="متاحة أو لأ">' +
-          '<input type="checkbox" data-avail="' + escapeHtml(it.id) + '"' + (it.available ? ' checked' : '') + '>' +
-          '<span class="switch" aria-hidden="true"></span><span>' + (it.available ? L2('متاحة', 'Available') : L2('مقفولة', 'Off')) + '</span>' +
-        '</label>' +
         '<span class="icon-btns">' +
           '<button type="button" class="icon-btn' + (pinned ? ' pinned' : '') + '" data-pin="' + escapeHtml(it.id) + '" aria-label="' + escapeHtml((pinned ? L2('إلغاء تثبيت ', 'Unpin ') : L2('تثبيت ', 'Pin ')) + it.name) + '">' + (pinned ? '📌 ' + L2('مثبّتة', 'Pinned') : '📌 ' + L2('ثبّت', 'Pin')) + '</button>' +
           '<button type="button" class="icon-btn" data-edit="' + escapeHtml(it.id) + '" aria-label="' + escapeHtml(L2('تعديل ', 'Edit ') + it.name) + '">✏️ ' + L2('تعديل', 'Edit') + '</button>' +
@@ -1612,8 +1652,10 @@ function applySettingsToControls() {
       b.classList.toggle('active', (b.dataset.value === 'allow') === !!settings.allowRepeat);
     });
   });
-  var cdHomeField = $('cooldownFieldHome'); if (cdHomeField) cdHomeField.hidden = !!settings.allowRepeat;
-  var cdSettingsField = $('cooldownFieldSettings'); if (cdSettingsField) cdSettingsField.hidden = !!settings.allowRepeat;
+  var cdHomeField = $('cooldownFieldHome'); if (cdHomeField) cdHomeField.classList.toggle('is-hidden', !!settings.allowRepeat);
+  var cdSettingsField = $('cooldownFieldSettings'); if (cdSettingsField) cdSettingsField.classList.toggle('is-hidden', !!settings.allowRepeat);
+  var cdHomeEl3 = $('cooldownDays'); if (cdHomeEl3) cdHomeEl3.disabled = !!settings.allowRepeat;
+  if (cdSetInit) cdSetInit.disabled = !!settings.allowRepeat;
   var homeGrid1 = $('homeFiltersGrid1'); if (homeGrid1) homeGrid1.classList.toggle('single-col', !!settings.allowRepeat);
   $('occasionFilter').value = settings.occasion || 'all';
   $('seasonFilter').value = settings.season || 'all';
@@ -2146,7 +2188,21 @@ async function init() {
     item.updatedAt = Date.now();
     await storePut(item);
     renderStats();
-    renderWardrobe();
+    // أنيميشن بطيء على الكارت نفسه قبل إعادة رسم الشبكة: بيغمق لما القطعة تقفل وبيفتح لما ترجع متاحة
+    var card = cb.closest('.item-card');
+    if (card) {
+      card.classList.toggle('is-off', !item.available);
+      var bdEl = card.querySelector('.badge');
+      if (bdEl) {
+        bdEl.classList.toggle('off', !item.available);
+        bdEl.textContent = item.available ? L2('متاحة', 'Available') : L2('غير متاح', 'Unavailable');
+      }
+      var labSpans = card.querySelectorAll('.avail-toggle > span');
+      if (labSpans.length > 1) labSpans[1].textContent = item.available ? L2('متاحة', 'Available') : L2('غير متاح', 'Unavailable');
+      setTimeout(renderWardrobe, 620);
+    } else {
+      renderWardrobe();
+    }
     toast(item.available ? L2('«' + item.name + '» بقت متاحة ✓', '"' + item.name + '" is now available ✓') : L2('اتقفلت «' + item.name + '» ومش هتدخل في الاختيار', '"' + item.name + '" turned off and excluded from picks'));
   });
 
@@ -2218,8 +2274,22 @@ async function init() {
   $('itemForm').addEventListener('submit', handleSaveItem);
 
   // بيانات تجريبية + باك أب + سجل
-  $('seedBtnHome').addEventListener('click', addSeedItems);
-  $('seedBtnWardrobe').addEventListener('click', addSeedItems);
+  $('seedBtnSettings').addEventListener('click', function () {
+    addSeedItems().then(function () { navigate('home'); });
+  });
+  document.querySelectorAll('.demo-try-link').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      navigate('history');
+      setTimeout(function () {
+        var el = $('demoSection');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.remove('demo-flash'); void el.offsetWidth; el.classList.add('demo-flash');
+        }
+      }, 90);
+    });
+  });
   $('exportBtn').addEventListener('click', handleExport);
   $('importInput').addEventListener('change', handleImport);
   $('clearHistoryBtn').addEventListener('click', function () {

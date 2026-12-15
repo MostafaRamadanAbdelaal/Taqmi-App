@@ -42,6 +42,7 @@
       <h2 class="hero-title">هتلبس إيه <span class="grad-text">النهارده؟</span></h2>
       <p class="hero-sub">بنركّبلك طقم متناسق الألوان من القطع المتاحة عندك — من الكوتشي لحد الجاكيت — من غير ما نكرر اللي لبسته قريب.</p>
       <button type="button" id="pickBtn" class="btn-primary big hero-cta">🎲 اختارلي طقم</button>
+      <div class="demo-mini-link"><a href="#" class="demo-try-link">🧪 جرّب النسخة التجريبية ←</a></div>
     </div>
     <div id="pinnedBanner" class="pinned-banner" hidden>
       <span id="pinnedBannerText"></span>
@@ -53,11 +54,11 @@
       <h2>عايز تلبس إيه النهارده؟</h2>
 
       <div class="field">
-        <span class="field-label" id="outerLabel">القطعة الخارجية (جاكيت / بالطو / هودي)</span>
+        <span class="field-label" id="outerLabel">لازم تلبس جاكيت؟</span>
         <div class="segmented" role="group" aria-labelledby="outerLabel" id="outerModeGroup">
           <button type="button" data-value="auto" class="seg active">تلقائي</button>
-          <button type="button" data-value="required">لازم جاكيت / بالطو</button>
-          <button type="button" data-value="none">من غير جاكيت</button>
+          <button type="button" data-value="required">لازم</button>
+          <button type="button" data-value="none">مش لازم</button>
         </div>
         <p class="hint">لو اخترت جاكيت أو بالطو، الأبلكيشن هيطلعلك معاه التيشرت أو القميص اللي هيتلبس تحته.</p>
       </div>
@@ -71,14 +72,15 @@
         <p class="hint">«تكرار عادي» بيلغي منع التكرار وانتظار القطع الأساسية — أي طقم يقدر يتكرر فورًا.</p>
       </div>
 
+      <label class="field field-cond" id="cooldownFieldHome">
+        <span class="field-label">ما تكررش الطقم ده قبل</span>
+        <span class="number-wrap">
+          <input type="number" id="cooldownDays" min="0" max="60" step="1" value="7" inputmode="numeric">
+          <span>يوم</span>
+        </span>
+      </label>
+
       <div class="grid-2" id="homeFiltersGrid1">
-        <label class="field" id="cooldownFieldHome">
-          <span class="field-label">ما تكررش الطقم ده قبل</span>
-          <span class="number-wrap">
-            <input type="number" id="cooldownDays" min="0" max="60" step="1" value="7" inputmode="numeric">
-            <span>يوم</span>
-          </span>
-        </label>
         <label class="field">
           <span class="field-label">المناسبة (اختياري)</span>
           <select id="occasionFilter">
@@ -90,9 +92,6 @@
             <option value="work">شغل / جامعة</option>
           </select>
         </label>
-      </div>
-
-      <div class="grid-2">
         <label class="field">
           <span class="field-label">موسم الجو (اختياري)</span>
           <select id="seasonFilter">
@@ -102,10 +101,11 @@
             <option value="between">خريفي/ربيعي</option>
           </select>
         </label>
-        <div class="field">
-          <span class="field-label">حالة دولابك</span>
-          <p class="hint" id="availabilityHint">—</p>
-        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">حالة دولابك</span>
+        <p class="hint" id="availabilityHint">—</p>
       </div>
 
       <p class="hint center" id="pickMessage" role="status" aria-live="polite"></p>
@@ -147,9 +147,9 @@
       <h3>دوس «اختارلي طقم» وسيب الباقي علينا</h3>
       <p>بنختار من القطع المتاحة عندك بس، بألوان متناسقة، ومن غير ما نكرر طقم لبسته قريب.</p>
       <div class="empty-actions">
-        <button type="button" class="btn-secondary" id="seedBtnHome">🧪 جرّب ببيانات تجريبية</button>
         <button type="button" class="btn-ghost" data-goto="wardrobe">أضيف هدومي الأول</button>
       </div>
+      <p class="demo-mini-link"><a href="#" class="demo-try-link">🧪 عايز تجرب بسرعة؟ فعّل النسخة التجريبية من الإعدادات ←</a></p>
     </div>
   </section>
 
@@ -324,9 +324,9 @@
       <h3 id="wardrobeEmptyTitle">دولابك فاضي لسه</h3>
       <p id="wardrobeEmptyText">أضيف أول قطعة بصورتها وتصنيفها، وبعدها الأبلكيشن هيعرف يختارلك أطقم متناسقة.</p>
       <div class="empty-actions">
-        <button type="button" class="btn-primary" id="seedBtnWardrobe">🧪 جرّب ببيانات تجريبية</button>
         <button type="button" class="btn-secondary" id="emptyAddBtn">+ أضيف قطعة</button>
       </div>
+      <p class="demo-mini-link"><a href="#" class="demo-try-link">🧪 عايز تجرب بسرعة؟ فعّل النسخة التجريبية من الإعدادات ←</a></p>
     </div>
 
     <div class="card backup-card">
@@ -352,7 +352,7 @@
     </div>
     <div class="card">
       <h3>⚙️ الإعدادات</h3>
-      <label class="field" id="cooldownFieldSettings">
+      <label class="field field-cond" id="cooldownFieldSettings">
         <span class="field-label">مدة منع تكرار الطقم (يوم)</span>
         <span class="number-wrap">
           <input type="number" id="cooldownDaysSettings" min="0" max="60" step="1" value="7" inputmode="numeric">
@@ -371,12 +371,19 @@
         <button type="button" class="btn-secondary theme-toggle-btn">🌙 الوضع الليلي</button>
         <button type="button" class="btn-secondary lang-toggle-btn">English</button>
       </div>
+      <p class="hint" id="privacyNote" style="margin-top:10px">🔒 <b>خصوصيتك على جهازك:</b> البرنامج بيشتغل على جهازك بالكامل — أي صور أو بيانات بترفعها بتتخزن عندك هنا بس، ولا بتتبعت لأي سيرفر ولا أي حد خارجي يقدر يوصلها أو يعرف عنها حاجة.</p>
     </div>
     <div id="historyList"></div>
     <div id="historyEmpty" class="card empty-card" hidden>
       <div class="empty-icon" aria-hidden="true">📅</div>
       <h3>لسه ما سجلتش أي طقم</h3>
       <p>لما يعجبك طقم دوس «هلبس الطقم ده النهارده» وهيظهر هنا، ومش هيتكرر تاني قبل ما المدة اللي حددتها تعدي.</p>
+    </div>
+    <div class="demo-settings-box" id="demoSection">
+      <h3>🧪 النسخة التجريبية</h3>
+      <p class="hint" id="demoDesc" style="margin-top:0">30 قطعة جاهزة للتجربة: <b>15 تيشرت + 10 بناطيل + 5 كوتشيات</b>، بصور منتجات حقيقية الشكل على خلفية نضيفة ومخزنة جوه البرنامج (شغالة أوفلاين). القطع التجريبية قطع عادية — عدّلها أو امسحها من «دولابي» في أي وقت.</p>
+      <button type="button" class="btn-primary" id="seedBtnSettings" style="width:100%">🧪 فعّل النسخة التجريبية (30 قطعة)</button>
+      <p class="hint center" id="seedSettingsMsg" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -385,7 +392,7 @@
 <nav class="bottom-nav" aria-label="التنقل السفلي">
   <button type="button" class="bottom-btn active" data-page="home"><span aria-hidden="true">🎲</span>اختارلي</button>
   <button type="button" class="bottom-btn" data-page="wardrobe"><span aria-hidden="true">👕</span>دولابي</button>
-  <button type="button" class="bottom-btn" data-page="history"><span aria-hidden="true">📅</span>السجل</button>
+  <button type="button" class="bottom-btn" data-page="history"><span aria-hidden="true">⚙️</span>إعدادات</button>
 </nav>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

@@ -72,7 +72,7 @@ python3 -m http.server 8000
 
 On a phone on the same Wi-Fi, open `http://<your-PC-IP>:8000` and use “Add to Home Screen” to install it as a PWA. Or simply run `./run.sh`.
 
-First time? Tap **🧪 Try sample data** to explore with a demo wardrobe, then add your own clothes from the **My Wardrobe** page.
+First time? Open the **Settings** page (the small “🧪 Try the demo version” link on Home and My Wardrobe jumps straight there) and enable the demo wardrobe — 30 items (15 tops, 10 bottoms, 5 shoes) with product-style photos stored inside the app, so it works fully offline — then add your own clothes from the **My Wardrobe** page.
 
 ## Android
 
